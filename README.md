@@ -1,2 +1,2 @@
-# Badger-State-Tile
-BST Website
+# Badger State Tile — V1 preview
+Open index.html with the accompanying files intact, or serve this folder using a static web server. Draft content and selected uploaded portfolio photos require owner review. Logo is the uploaded Wisconsin outline concept, cropped for web use. Video is a muted compressed copy of the uploaded promo. No testimonials invented. Quote form deliberately disabled until contact information and a delivery service are configured. Confirm service area, original About copy, photo ownership and final logo before publication. GitHub write access was denied; upload this folder's contents to the repository after granting access. Choose hosting that permits commercial business sites; do not assume GitHub Pages is suitable. No domain changes made.
