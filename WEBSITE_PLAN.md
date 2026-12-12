@@ -1,0 +1,3 @@
+# Badger State Tile
+
+Photography-first website. Home, Projects (Showers, Backsplashes, Other Tile), About, FAQ, Request a Quote. Black, white and gold; one Wisconsin silhouette logo. Mixed photo/video hero with manual controls and reduced-motion support. Real portfolio only. Every page links to inquiry. FAQ covers flexible project scope, customer preparation, preferred GoBoard and Schluter products, customer-selected visible finishes, installer-selected technical materials, no tile markup, routine material allowances and accountability. Exact policies and copy subject to review. Contact details, logo, media and inquiry endpoint required before launch. No domain changes until approval.
