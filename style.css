@@ -21,3 +21,9 @@ header nav a.btn,header nav a.btn:hover{background:transparent;color:#f5f3ee;bor
 
 /* Step 2: two hero actions (Explore Our Work / Request a Quote) */
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-actions .home-secondary{background:#0008}
+
+/* Homepage: category link + full-gallery link pairs */
+.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.card-links a{display:inline-flex;align-items:center;min-height:44px}
+.card-links .full-gallery-link{font-size:.92em;opacity:.82;text-decoration:underline;text-underline-offset:3px}
+.statement-links{justify-content:center}
