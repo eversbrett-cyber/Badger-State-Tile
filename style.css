@@ -33,3 +33,17 @@ img.slide{transform:scale(1);transform-origin:center;transition:opacity .5s,tran
 img.slide.active{animation:hero-kenburns 7s ease-out forwards}
 @keyframes hero-kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){img.slide{transition:none}img.slide.active{animation:none}}
+
+/* Step 4: phone / click-to-call / contact + quote fields */
+.nav-phone{color:#d7b77c;font-weight:650}
+@media(max-width:900px){.nav-phone{display:none}}
+.footer-phone{margin:18px 0 4px}
+.footer-phone a{color:#d7b77c;font-weight:650;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.home-call{color:#ddd}
+.home-call a{color:#d7b77c;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.contact-actions a{display:inline-flex;align-items:center;min-height:48px}
+.honeypot{display:none}
+form small{display:block;color:#bbb;margin-top:6px;font-size:.88rem;line-height:1.45}
+input[type=file]{padding:10px 12px}
+@media(max-width:900px){.floating-contact{gap:6px;padding-left:8px;padding-right:8px}.floating-contact a{padding:6px 4px;font-size:.85rem}}
