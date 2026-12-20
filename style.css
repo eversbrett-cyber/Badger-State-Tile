@@ -27,3 +27,9 @@ header nav a.btn,header nav a.btn:hover{background:transparent;color:#f5f3ee;bor
 .card-links a{display:inline-flex;align-items:center;min-height:44px}
 .card-links .full-gallery-link{font-size:.92em;opacity:.82;text-decoration:underline;text-underline-offset:3px}
 .statement-links{justify-content:center}
+
+/* Hero photo slides: subtle slow zoom (Ken Burns). Video slide excluded. */
+img.slide{transform:scale(1);transform-origin:center;transition:opacity .5s,transform .5s ease}
+img.slide.active{animation:hero-kenburns 7s ease-out forwards}
+@keyframes hero-kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){img.slide{transition:none}img.slide.active{animation:none}}
