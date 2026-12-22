@@ -3,7 +3,6 @@ if(slides.length){
   let i=slides.findIndex(s=>s.classList.contains('active'));
   if(i<0)i=0;
   let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-  const pauseBtn=document.querySelector('#pause');
   const isVideo=s=>s.tagName==='VIDEO';
   function fallbackMs(v){
     if(isFinite(v.duration)&&v.duration>0){
@@ -38,16 +37,6 @@ if(slides.length){
     s.addEventListener('ended',()=>{if(idx===i&&!paused)show(i+1)});
     s.addEventListener('loadedmetadata',()=>{if(idx===i)schedule()});
   });
-  document.querySelector('#next').onclick=()=>show(i+1);
-  document.querySelector('#prev').onclick=()=>show(i-1);
-  pauseBtn.onclick=()=>{
-    paused=!paused;
-    pauseBtn.textContent=paused?'Play':'Pause';
-    const cur=slides[i];
-    if(isVideo(cur)){if(paused)cur.pause();else cur.play().catch(()=>{})}
-    schedule();
-  };
-  pauseBtn.textContent=paused?'Play':'Pause';
   playCurrent();
   schedule();
 }
