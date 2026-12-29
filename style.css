@@ -131,5 +131,5 @@ header nav .nav-phone{color:#d7b77c}
 body.home-page{background:#000}
 
 /* Hero brand replaces the small text eyebrow. */
-.hero-brand{display:block;width:clamp(180px,22vw,300px);max-width:100%;height:auto;max-height:clamp(70px,16vh,125px);object-fit:contain;object-position:left center;margin:0 0 18px}
-@media(max-width:600px){.hero-brand{width:190px;max-height:85px;margin-bottom:14px}}
+.hero-brand{display:block;width:140px;max-width:100%;height:auto;max-height:60px;object-fit:contain;object-position:left center;margin:0 0 8px}
+@media(max-width:600px){.hero-brand{width:115px;max-height:48px;margin-bottom:6px}}
