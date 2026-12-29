@@ -139,3 +139,13 @@ body{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
 .floating-methods{display:flex;gap:8px}
 .floating-methods a{flex:1;min-width:0}
 @media(max-width:900px){.floating-questions{flex:3;min-width:0}.floating-methods{gap:6px}.floating-contact>.floating-quote{flex:1.3;min-width:0}}
+
+/* Standard page-end contact actions. */
+.footer-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 20px}
+.footer-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid #c7a66a;border-radius:5px;font-weight:650;text-decoration:none;text-align:center}
+.footer-actions a:hover{background:#2e2619}
+.footer-actions .footer-quote{background:#c7a66a;color:#111}
+.footer-actions .footer-quote:hover{background:#dfbf84}
+.footer-contact-details{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.footer-contact-details a{color:#d7b77c;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.footer-actions a{padding:10px 8px}}
