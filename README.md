@@ -15,9 +15,7 @@ create a replacement repository or a parallel copy of the site.
 
 ## Architecture
 
-Plain static website. No build step, no database, no CMS, no plugins,
-no paid dependencies. Any static host can serve it, and the site keeps
-working if the owner switches developers or AI platforms.
+Plain static website preview, with no CMS or paid frontend dependencies. The proposed production host uses a small build step and a protected, optional form backend; the static site is portable. See INQUIRY_DEPLOYMENT.md.
 
 - Pages: `index.html`, `projects.html`, `gallery.html`,
   `showers.html`, `backsplashes.html`, `other.html`, `about.html`,
@@ -50,7 +48,7 @@ files intact).
   website included. Business name and contact only. Do not publish a
   personal email address on the site.
 - Publishable contact: call or text **920-659-3353**;
-  BadgerStateTile.com.
+  BadgerStateTile.com and info@badgerstatetile.com.
 - Approved line: "Locally owned. Professionally installed."
 - Banned slogan — never use: "I show up. I care. I do it right."
 - Copy voice: straightforward, confident, professional, like a real
@@ -71,8 +69,7 @@ Specialty tile installation only — not a general remodeler:
   surrounds and custom tile features, select tile flooring.
 - Home base: Appleton and the Fox Cities (Neenah, Menasha, Kaukauna,
   Little Chute, Greenville, Hortonville, surrounding communities).
-- Any job size — including backsplashes and surrounds — across
-  Outagamie, Winnebago, Calumet, Brown, and Door counties.
+- The approved eleven-county service area is in WEBSITE_PLAN.md; larger or unique projects outside the area may be considered.
 - Customers: homeowners, plus general contractors, remodelers, custom
   home builders, and interior designers needing a tile subcontractor.
 
@@ -80,10 +77,9 @@ Specialty tile installation only — not a general remodeler:
 
 - Photo-led portfolio and lead-generation site; evergreen and
   low-maintenance. Let the work speak for itself.
-- Navigation: Home, Services, Project Gallery, About, Contact,
-  Request a Quote — sticky, with Request a Quote visually distinct
-  and simple mobile navigation. (The V1 preview has Projects in place
-  of Services; adding a Services page is planned cleanup.)
+- Navigation: Home, Projects, About, FAQ, Contact,
+  Request a Quote — sticky, with Request a Quote visually distinct.
+  Gallery categories double as service landing pages; no separate Services page.
 - Separate Contact and Request a Quote paths. Contractors, builders,
   and designers get an inquiry path without irrelevant homeowner
   questions.
@@ -156,17 +152,9 @@ works here reads this README and `WEBSITE_PLAN.md` first.
   and analytics if connected, refresh featured projects occasionally,
   keep this README current.
 
-## Launch blockers (as of 2026-12-18)
+## Launch blockers (updated 2026-12-29)
 
-- Homepage and About still carry the banned slogan; About uses a
-  personal name and first-person copy; footer shows an LLC
-  designation. All conflict with the brand rules above.
-- No phone number or click-to-call anywhere on the site yet.
-- Contact and Quote forms are disabled previews: no delivery, no
-  photo uploads, no contractor/builder inquiry path yet.
-- SEO basics missing: unique titles/meta descriptions, structured
-  data, sitemap, robots file, descriptive alt text.
-- Gallery photos open as raw image files; lightbox/swipe viewer
-  planned.
-- Hosting, form delivery, and recurring costs to be confirmed with
-  the owner before any deployment or DNS change.
+- Owner to supply final high-resolution photography and video, clean of older branding; write precise asset-specific descriptions before launch.
+- Gallery/service pages and technical SEO prepared in the current review branch; check real mobile/desktop layouts, canonical hostname and sitemap before launch.
+- Private CRM, Apps Script deployment, Turnstile and host are not yet connected; see INQUIRY_DEPLOYMENT.md. Email/SMS notifications need end-to-end testing; SMS provider and authenticated-domain sender require approval.
+- GitHub Pages is a preview only. Review production host and costs with the owner. Connect domain after approval and preserve custom email records. Complete Google Business Profile and Search Console verification.

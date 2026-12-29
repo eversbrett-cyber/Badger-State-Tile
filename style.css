@@ -160,3 +160,6 @@ body{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
 .home-quote-panel[open] .quote-expand-label{display:none}
 .home-quote-panel[open] .quote-collapse-label{display:inline}
 .home-quote-form{margin-top:24px}
+
+/* Service and portfolio landing pages. */
+.service-page-intro{max-width:760px;margin:0 0 28px;color:#ddd;font-size:1.05rem}.service-page-intro p{margin:0 0 12px}.service-page-area{color:#d7b77c;font-size:.92rem}.service-gallery-heading{margin:28px 0 12px}.gallery a{display:block;cursor:zoom-in}.gallery-viewer{border:1px solid #63513a;background:#101010;color:#fff;max-width:min(96vw,1150px);max-height:92vh;width:auto;padding:12px;overflow:auto}.gallery-viewer::backdrop{background:#000e}.gallery-viewer img{display:block;max-height:74dvh;max-width:90vw;object-fit:contain;margin:auto}.gallery-viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.gallery-viewer-controls button{border:1px solid #c7a66a;border-radius:4px;background:#111;color:#eee;min-height:44px;padding:8px 15px}.gallery-viewer-close{margin-left:auto}.gallery-viewer-count{font-size:.9rem;color:#ddd}
