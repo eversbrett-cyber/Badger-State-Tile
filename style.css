@@ -113,3 +113,11 @@ header nav .nav-quote:hover{background:#e0bf83}
 .service-area-map figcaption{color:#ddd;font-size:.86rem;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
 .map-key{display:inline-block;width:12px;height:12px;background:#c7a66a}
 @media(max-width:700px){.service-area{grid-template-columns:1fr;gap:15px}.service-area-map{width:min(100%,270px)}}
+
+/* Homepage quote form: the same project-first intake as the dedicated quote page. */
+.home-quote{background:#080808;border-top:1px solid #41372a}
+.home-quote .wrap{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,56px)}
+.home-quote #home-quote-heading{margin:0 0 12px}
+.home-quote .home-call{margin:0 0 24px}
+.home-footer{padding:22px 5%;border-top:1px solid #41372a}
+.home-footer p{margin:0}
