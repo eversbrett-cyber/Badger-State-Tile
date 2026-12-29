@@ -149,3 +149,14 @@ body{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
 .footer-contact-details{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 .footer-contact-details a{color:#d7b77c;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.footer-actions a{padding:10px 8px}}
+
+/* Expand the project inquiry inline on the homepage. */
+.home-quote{scroll-margin-top:var(--quote-scroll-offset,110px)}
+.home-quote-panel{border:0;padding:0;margin:0}
+.home-quote-panel summary.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;list-style:none;cursor:pointer}
+.home-quote-panel summary::-webkit-details-marker{display:none}
+.home-quote-panel summary::marker{content:''}
+.home-quote-panel .quote-collapse-label{display:none}
+.home-quote-panel[open] .quote-expand-label{display:none}
+.home-quote-panel[open] .quote-collapse-label{display:inline}
+.home-quote-form{margin-top:24px}

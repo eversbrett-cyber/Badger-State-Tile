@@ -54,3 +54,27 @@ if(inquiryForm){
   inquiryForm.querySelectorAll('[name=type]').forEach(el=>el.addEventListener('change',toggleHomeownerFields));
   toggleHomeownerFields();
 }
+
+// Homepage quote links open the inline form rather than leaving the page.
+const homeQuotePanel=document.querySelector('#home-quote-panel');
+if(homeQuotePanel){
+  const section=document.querySelector('#request-quote');
+  const floatingQuote=contactBar.querySelector('.floating-quote');
+  floatingQuote.setAttribute('href','#request-quote');
+  const openQuote=(scroll=true)=>{
+    homeQuotePanel.open=true;
+    const header=document.querySelector('header');
+    const nav=document.querySelector('header nav');
+    const stickyHeight=header&&getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:nav&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0;
+    section.style.setProperty('--quote-scroll-offset',`${stickyHeight+12}px`);
+    if(scroll)requestAnimationFrame(()=>section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  };
+  document.querySelectorAll('a[href="#request-quote"]').forEach(link=>link.addEventListener('click',event=>{
+    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!=='#request-quote')history.pushState(null,'','#request-quote');
+    openQuote();
+  }));
+  window.addEventListener('hashchange',()=>{if(location.hash==='#request-quote')openQuote();});
+  if(location.hash==='#request-quote')openQuote();
+}
