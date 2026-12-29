@@ -121,3 +121,6 @@ header nav .nav-quote:hover{background:#e0bf83}
 .home-quote .home-call{margin:0 0 24px}
 .home-footer{padding:22px 5%;border-top:1px solid #41372a}
 .home-footer p{margin:0}
+
+/* Hero is now an image/video showcase, with the headline centered vertically. */
+.hero-copy{padding:16px 0}
