@@ -41,15 +41,16 @@ if(slides.length){
   schedule();
 }
 
-const contactBar=document.createElement('aside');contactBar.className='floating-contact';contactBar.setAttribute('aria-label','Contact Badger State Tile');contactBar.innerHTML='<a class="floating-call" href="tel:+19206593353">Call</a><a class="floating-text" href="sms:+19206593353">Text</a><a class="floating-question" href="contact.html">Questions?</a><a class="floating-quote" href="quote.html">Request a Quote</a>';document.body.append(contactBar);if(new URLSearchParams(location.search).get('type')==='question'&&document.querySelector('#inquiry')){document.querySelector('main h1').textContent='Have a question?';document.querySelector('main h1 + p').textContent='Tell us what you would like to know.';document.querySelector('[name=type]').value='general-question';document.querySelector('[name=details]').closest('label').firstChild.textContent='Your question';}
+const contactBar=document.createElement('aside');contactBar.className='floating-contact';contactBar.setAttribute('aria-label','Contact Badger State Tile');contactBar.innerHTML='<a class="floating-call" href="tel:+19206593353">Call</a><a class="floating-text" href="sms:+19206593353">Text</a><a class="floating-question" href="contact.html">Questions?</a><a class="floating-quote" href="quote.html">Request a Quote</a>';document.body.append(contactBar);if(new URLSearchParams(location.search).get('type')==='question'&&document.querySelector('#inquiry')){document.querySelector('main h1').textContent='Have a question?';document.querySelector('main h1 + p').textContent='Tell us what you would like to know.';document.querySelector('#inquiry [name=type][value="general-question"]').checked=true;document.querySelector('[name=details]').closest('label').firstChild.textContent='Your question';}
 
 // Quote form: contractor/builder/designer inquiries skip homeowner-only fields.
-const typeSelect=document.querySelector('#inquiry [name=type]');
-if(typeSelect){
+const inquiryForm=document.querySelector('#inquiry');
+if(inquiryForm){
   const toggleHomeownerFields=()=>{
-    const hide=typeSelect.value==='contractor-inquiry';
-    document.querySelectorAll('#inquiry .homeowner-only').forEach(el=>{el.style.display=hide?'none':''});
+    const selected=inquiryForm.querySelector('[name=type]:checked');
+    const hide=selected?.value==='contractor-inquiry';
+    inquiryForm.querySelectorAll('.homeowner-only').forEach(el=>{el.hidden=hide;el.disabled=hide;});
   };
-  typeSelect.addEventListener('change',toggleHomeownerFields);
+  inquiryForm.querySelectorAll('[name=type]').forEach(el=>el.addEventListener('change',toggleHomeownerFields));
   toggleHomeownerFields();
 }
