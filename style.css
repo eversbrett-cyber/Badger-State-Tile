@@ -98,3 +98,18 @@ header nav .nav-quote:hover{background:#e0bf83}
 #inquiry .quote-options[hidden]{display:none}
 @media(max-width:600px){#inquiry .option{padding:10px;gap:8px;font-size:.92rem}#inquiry .option:has(input[value="contractor-inquiry"]),#inquiry .option:has(input[value="either"]){grid-column:1/-1}}
 @media(max-width:350px){#inquiry .option-grid{grid-template-columns:1fr}}
+
+/* Compact service-area map and location details below the galleries. */
+.services-intro strong{color:#f5f3ee;font-weight:600}
+.service-area{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,64px);padding-top:36px;padding-bottom:44px}
+.service-area h2{margin:0 0 16px}
+.service-area h3{font-size:1rem;font-weight:650;margin:22px 0 10px}
+.service-area p{margin:0 0 12px}
+.county-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;max-width:390px;padding:0;list-style:none;margin:0 0 16px}
+.county-list li{display:flex;align-items:center;gap:8px}
+.county-list li:before{content:'';width:7px;height:7px;flex:0 0 7px;background:#c7a66a}
+.service-area-map{margin:0;justify-self:center;width:min(100%,310px);text-align:center}
+.service-area-map img{display:block;width:100%;height:auto}
+.service-area-map figcaption{color:#ddd;font-size:.86rem;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
+.map-key{display:inline-block;width:12px;height:12px;background:#c7a66a}
+@media(max-width:700px){.service-area{grid-template-columns:1fr;gap:15px}.service-area-map{width:min(100%,270px)}}
