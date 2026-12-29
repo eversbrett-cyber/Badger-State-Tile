@@ -130,3 +130,12 @@ header nav .nav-phone{color:#d7b77c}
 /* Keep the header, homepage hero and main canvas on the same black. */
 body.home-page{background:#000}
 
+
+/* Contact shortcuts grouped separately from project quote requests. */
+body{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+.floating-contact{align-items:flex-end}
+.floating-questions{display:flex;flex-direction:column;gap:4px;min-width:0}
+.floating-label{font-size:.73rem;line-height:1.15;text-align:center;font-weight:600;color:#e5ca96}
+.floating-methods{display:flex;gap:8px}
+.floating-methods a{flex:1;min-width:0}
+@media(max-width:900px){.floating-questions{flex:3;min-width:0}.floating-methods{gap:6px}.floating-contact>.floating-quote{flex:1.3;min-width:0}}
