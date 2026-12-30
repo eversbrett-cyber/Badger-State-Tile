@@ -26,7 +26,7 @@ function initializeCRM(){
   });
   const defaultSheet=ss.getSheetByName("Sheet1");if(defaultSheet&&defaultSheet.getLastRow()===0&&ss.getSheets().length>1)ss.deleteSheet(defaultSheet);
   const settings=ss.getSheetByName("Settings");
-  if(settings.getLastRow()===1){row(settings,["Public reply-to","info@badgerstatetile.com"]);row(settings,["Source","Website / manual"]);row(settings,["SMS delivery","Not configured — manual follow-up"]);row(settings,["Customer information","Private; never share publicly"]);}
+  if(settings.getLastRow()===1){row(settings,["Public reply-to","info@badgerstatetile.com"]);row(settings,["Source","Website / manual"]);row(settings,["SMS delivery","Deferred — no paid SMS provider"]);row(settings,["Customer information","Private; never share publicly"]);}
   const dash=ss.getSheetByName("Dashboard");
   if(dash.getLastRow()===1){dash.getRange(2,1,5,2).setValues([["Total inquiries","=COUNTA(Inquiries!A2:A)"],["New inquiries",'=COUNTIF(Inquiries!P2:P,"New")'],["Customers","=COUNTA(Customers!A2:A)"],["Projects","=COUNTA(Projects!A2:A)"],["Open follow-ups",'=COUNTIF(\'Follow-ups\'!E2:E,"Open")']]);}
   if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==="processEmailQueue"))ScriptApp.newTrigger("processEmailQueue").timeBased().everyMinutes(5).create();
@@ -67,13 +67,41 @@ function doPost(e){
     const projectId=d.kind==="quote"?"P-"+d.id:"";
     const projects=ss.getSheetByName("Projects");
     if(projectId&&!records(projects).some(r=>r[0]===projectId))row(projects,[projectId,customerId,d.id,d.type,d.location,d.timeline,d.details,"Inquiry","","Review and respond"]);
-    const ack=d.preference==="email"||(d.preference==="either"&&d.email)?"Pending":d.consent&&d.phone?"Awaiting SMS provider":"Manual response — no SMS consent";
-    row(inq,[d.id,now,d.kind,customerId,projectId,d.name,d.email,d.phone,d.preference,d.consent?"Yes":"No",d.type,d.location,d.timeline,d.details,links.join("\n"),"New","Pending",ack,"Awaiting SMS provider","Review and respond","Website"]);
+    const ack=(d.preference==="email"||d.preference==="either")&&d.email?"Pending":d.consent===true&&d.phone?"Manual text response":"Manual response — review contact preference";
+    row(inq,[d.id,now,d.kind,customerId,projectId,d.name,d.email,d.phone,d.preference,d.consent?"Yes":"No",d.type,d.location,d.timeline,d.details,links.join("\n"),"New","Pending",ack,"Not used — email notification","Review and respond","Website"]);
     SpreadsheetApp.flush();
     return json({ok:true,id:d.id});
   }catch(err){console.error("Inquiry persistence error",String(err).slice(0,150));return json({ok:false});}
   finally{lock.releaseLock();}
 }
+
+// Owner email includes direct, consent-aware actions for manual follow-up.
+// Escape all submitted content; links contain only validated contact values.
+function htmlEscape(value){
+  return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function smsLink(phone){
+  const raw=String(phone||"").trim(),digits=raw.replace(/\D/g,"");
+  if(digits.length===10)return "sms:+1"+digits;
+  if(digits.length===11&&digits[0]==="1")return "sms:+"+digits;
+  if(raw.startsWith("+")&&digits.length>=10&&digits.length<=15)return "sms:+"+digits;
+  return "";
+}
+function ownerInquiryEmail(r,crmUrl){
+  const preferred=r[8]==="text"?"Text message":r[8]==="email"?"Email":"No preference — either is fine";
+  const fields=[["Name",r[5]],["Email",r[6]],["Mobile",r[7]],["Preferred contact",preferred],["Text consent",r[9]],["Project",r[10]],["City",r[11]],["Timeline",r[12]],["Message",r[13]],["Photos (private)",r[14]],["Inquiry ID",r[0]],["CRM",crmUrl]];
+  const actions=[];
+  const sms=smsLink(r[7]);
+  if(sms&&r[9]==="Yes"&&["text","either"].includes(r[8]))actions.push('<a href="'+htmlEscape(sms)+'" style="display:inline-block;padding:10px 16px;background:#c7a66a;color:#111;text-decoration:none;font-weight:bold">Text customer</a>');
+  if(["email","either"].includes(r[8])&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(r[6]||""))){
+    const emailUri="mailto:"+encodeURIComponent(r[6]).replace(/%40/g,"@");actions.push('<a href="'+htmlEscape(emailUri)+'" style="display:inline-block;padding:10px 16px;border:1px solid #c7a66a;color:#111;text-decoration:none;font-weight:bold">Email customer</a>');
+  }
+  const note=r[8]==="text"&&r[9]!=="Yes"?"Text preference selected, but text consent was not checked. Review before texting.":"Respond personally using the customer's preferred method.";
+  const body=fields.map(([label,v])=>label+": "+String(v||"")).join("\n")+"\n\n"+note+(sms&&r[9]==="Yes"&&["text","either"].includes(r[8])?"\nText customer: "+sms:"");
+  const html='<div style="font:16px/1.5 Arial,sans-serif;color:#222;max-width:640px"><h2>New Badger State Tile inquiry</h2><p><strong>'+htmlEscape(preferred)+'</strong></p><p>'+actions.join(" &nbsp; ")+'</p><p>'+htmlEscape(note)+'</p><div>'+fields.map(([label,v])=>'<p><strong>'+htmlEscape(label)+':</strong> '+htmlEscape(v).replace(/\n/g,"<br>")+'</p>').join("")+'</div></div>';
+  return {body,html};
+}
+
 // Email is queued after persistence, not before. Ambiguous send failures require
 // manual review rather than automatically risking a duplicate message.
 function processEmailQueue(){
@@ -85,14 +113,14 @@ function processEmailQueue(){
     const data=records(tab);let attempts=0;
     data.forEach((r,i)=>{
       if(attempts>=10)return;const at=i+2;
-      function send(col,target,subject,body){
+      function send(col,target,subject,body,htmlBody){
         if(attempts>=10||!target||MailApp.getRemainingDailyQuota()<1)return;
         tab.getRange(at,col).setValue("Sending — review before retry");SpreadsheetApp.flush();attempts++;
-        try{MailApp.sendEmail({to:target,subject,body,name:"Badger State Tile",replyTo});tab.getRange(at,col).setValue("Sent");}
+        try{const msg={to:target,subject,body,name:"Badger State Tile",replyTo};if(htmlBody)msg.htmlBody=htmlBody;MailApp.sendEmail(msg);tab.getRange(at,col).setValue("Sent");}
         catch(err){tab.getRange(at,col).setValue("Review send failure");}
         SpreadsheetApp.flush();
       }
-      if(r[16]==="Pending")send(17,owner,"New Badger State Tile "+r[2]+" inquiry",["Name: "+r[5],"Email: "+r[6],"Mobile: "+r[7],"Preferred contact: "+r[8],"SMS consent: "+r[9],"Project: "+r[10],"City: "+r[11],"Timeline: "+r[12],"Message: "+r[13],"Photos: "+r[14],"Inquiry ID: "+r[0],"CRM: "+ss.getUrl()].join("\n"));
+      if(r[16]==="Pending"){const notification=ownerInquiryEmail(r,ss.getUrl());send(17,owner,"New Badger State Tile "+r[2]+" inquiry",notification.body,notification.html);}
       if(r[17]==="Pending"&&r[6])send(18,r[6],"Thanks for reaching out to Badger State Tile!","Hi "+String(r[5]).split(/\s+/)[0]+",\n\nThanks for reaching out! I've received your inquiry and look forward to connecting with you. I'm often on a jobsite during the day, but I'll personally get back to you as soon as I'm available using your preferred method of communication.\n\nI appreciate the opportunity to earn your business.\n\nBrett\nBadger State Tile");
     });
   }finally{lock.releaseLock();}
