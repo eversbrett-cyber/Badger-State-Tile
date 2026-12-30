@@ -156,5 +156,5 @@ works here reads this README and `WEBSITE_PLAN.md` first.
 
 - Owner to supply final high-resolution photography and video, clean of older branding; write precise asset-specific descriptions before launch.
 - Gallery/service pages and technical SEO prepared in the current review branch; check real mobile/desktop layouts, canonical hostname and sitemap before launch.
-- Private CRM, Apps Script deployment, Turnstile and host are not yet connected; see INQUIRY_DEPLOYMENT.md. Email/SMS notifications need end-to-end testing; SMS provider and authenticated-domain sender require approval.
+- Private CRM, Apps Script deployment, Turnstile and host are not yet connected; see INQUIRY_DEPLOYMENT.md. Email notifications and manual contact links need end-to-end testing; paid SMS is deferred. Authenticated-domain sender remains optional/pending.
 - GitHub Pages is a preview only. Review production host and costs with the owner. Connect domain after approval and preserve custom email records. Complete Google Business Profile and Search Console verification.
